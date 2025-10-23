@@ -1,0 +1,792 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/21/2025 11:53:53 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-79A12AGE"
+  DTS:CreatorName="LAPTOP-79A12AGE\YENDAMURI"
+  DTS:DTSID="{57EB793F-2D3A-4792-9CCC-4D311FBD7BD9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1008.3"
+  DTS:LocaleID="16393"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{50AE38CF-3DC6-4D0A-B46F-EBA11198BEBD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{EA37825E-48FE-4CF7-ADBB-032D1ED9A1EE}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\YENDAMURI\Downloads\CollegeData.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LAPTOP-79A12AGE\SQLEXPRESS.SSIS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{19177066-BDC8-4230-8E01-B5F97FBDF580}"
+      DTS:ObjectName="LAPTOP-79A12AGE\SQLEXPRESS.SSIS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=LAPTOP-79A12AGE\SQLEXPRESS;Initial Catalog=SSIS;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{19177066-BDC8-4230-8E01-B5F97FBDF580}LAPTOP-79A12AGE\SQLEXPRESS.SSIS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL SERVER to EXCEL"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{FAE7FCB5-6F60-4402-BB51-F9A2B44B5813}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL SERVER to EXCEL"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input].Columns[first_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="first_name"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[first_name]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input].Columns[last_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="last_name"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[last_name]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input].Columns[email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="email"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[email]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input].Columns[gender]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="gender"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[gender]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input].Columns[address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1000"
+                      cachedName="address"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[address]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of last_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of last_name]"
+                      name="Copy of last_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[last_name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of email]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of email]"
+                      name="Copy of email"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[email]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of gender]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of gender]"
+                      name="Copy of gender"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[gender]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of address]"
+                      name="Copy of address"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[address]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of first_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of first_name]"
+                      name="Copy of first_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[first_name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SQL SERVER to EXCEL\Excel Destination"
+              componentClassID="Microsoft.ExcelDestination"
+              contactInfo="Excel Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Excel Destination"
+              name="Excel Destination"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">College</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SQL SERVER to EXCEL\Excel Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Excel Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].Columns[Copy of first_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of first_name"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[first_name]"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of first_name]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].Columns[Copy of last_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of last_name"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[last_name]"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of last_name]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].Columns[Copy of email]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of email"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[email]"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of email]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].Columns[Copy of gender]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of gender"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[gender]"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of gender]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].Columns[Copy of address]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of address"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[address]"
+                      lineageId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output].Columns[Copy of address]" />
+                    <inputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].Columns[id]"
+                      cachedDataType="i4"
+                      cachedName="id"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[id]"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[id]"
+                      dataType="wstr"
+                      length="255"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[first_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="first_name" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[last_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="last_name" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[email]"
+                      dataType="wstr"
+                      length="255"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[gender]"
+                      dataType="wstr"
+                      length="255"
+                      name="gender" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[address]"
+                      dataType="wstr"
+                      length="255"
+                      name="address" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SQL SERVER to EXCEL\Excel Destination.Outputs[Excel Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Excel Destination Error Output"
+                  synchronousInputId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="From College Table in SSIS DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[College]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LAPTOP-79A12AGE\SQLEXPRESS.SSIS]"
+                  connectionManagerRefId="Package.ConnectionManagers[LAPTOP-79A12AGE\SQLEXPRESS.SSIS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[id]"
+                      name="id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[first_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[first_name]"
+                      name="first_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[last_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[last_name]"
+                      name="last_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      length="100"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[email]"
+                      name="email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[gender]"
+                      length="60"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[gender]"
+                      name="gender"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      length="1000"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].Columns[address]"
+                      name="address"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                      dataType="i4"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="first_name" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="last_name" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="gender" />
+                    <externalMetadataColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1000"
+                      name="address" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[id]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[id]"
+                      name="id" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                      name="first_name" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                      name="last_name" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[email]"
+                      name="email" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[gender]"
+                      name="gender" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1000"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[address]"
+                      name="address" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\SQL SERVER to EXCEL.Paths[Data Conversion Output]"
+              endId="Package\SQL SERVER to EXCEL\Excel Destination.Inputs[Excel Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\SQL SERVER to EXCEL.Paths[OLE DB Source Output]"
+              endId="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\SQL SERVER to EXCEL\From College Table in SSIS DB.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="192.8,41.6"
+          Id="Package\SQL SERVER to EXCEL"
+          TopLeft="304.999983335535,81.4666661001576" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\SQL SERVER to EXCEL">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="224,41.6"
+          Id="Package\SQL SERVER to EXCEL\From College Table in SSIS DB"
+          TopLeft="344.16664786223,80.5999994395177" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\SQL SERVER to EXCEL\Excel Destination"
+          TopLeft="338.333314847616,262.599998173912" />
+        <NodeLayout
+          Size="476,41.6"
+          Id="Package\SQL SERVER to EXCEL\Converting varchaR(DT_STR) ie UNICODE to nvarchar(DT_WSTR) ie NONUNICODE"
+          TopLeft="154.166658243372,171.599998806715" />
+        <EdgeLayout
+          Id="Package\SQL SERVER to EXCEL.Paths[OLE DB Source Output]"
+          TopLeft="456.16664786223,122.199999439518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-63.9999896188581,49.3999993671973"
+              Start="0,0"
+              End="-63.9999896188581,41.8999993671973">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6999996835987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6999996835987"
+                    Point2="0,24.6999996835987"
+                    Point3="-4,24.6999996835987" />
+                  <mssgle:LineSegment
+                    End="-59.9999896188581,24.6999996835987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-59.9999896188581,24.6999996835987"
+                    Point2="-63.9999896188581,24.6999996835987"
+                    Point3="-63.9999896188581,28.6999996835987" />
+                  <mssgle:LineSegment
+                    End="-63.9999896188581,41.8999993671973" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SQL SERVER to EXCEL.Paths[Data Conversion Output]"
+          TopLeft="392.166658243372,213.199998806715">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="25.766656604244,49.3999993671974"
+              Start="0,0"
+              End="25.766656604244,41.8999993671974">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6999996835987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6999996835987"
+                    Point2="0,24.6999996835987"
+                    Point3="4,24.6999996835987" />
+                  <mssgle:LineSegment
+                    End="21.766656604244,24.6999996835987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="21.766656604244,24.6999996835987"
+                    Point2="25.766656604244,24.6999996835987"
+                    Point3="25.766656604244,28.6999996835987" />
+                  <mssgle:LineSegment
+                    End="25.766656604244,41.8999993671974" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SQL SERVER to EXCEL\From College Table in SSIS DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SQL SERVER to EXCEL\Excel Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
